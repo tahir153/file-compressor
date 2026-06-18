@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Squish · File Compressor</title>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <main class="shell">
+    <header class="hero">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 8v13H3V8" /><path d="M1 3h22v5H1z" /><path d="M10 12h4" />
+        </svg>
+        <span>Squish</span>
+      </div>
+      <h1>Compress images &amp; PDFs</h1>
+      <p class="sub">Drop a file and it shrinks instantly. Everything runs in your browser — nothing is uploaded.</p>
+    </header>
+
+    <section
+      id="dropzone"
+      class="dropzone"
+      tabindex="0"
+      role="button"
+      aria-label="Upload files to compress"
+    >
+      <input id="fileInput" type="file" accept="image/*,application/pdf" multiple hidden />
+      <div class="dropzone-inner">
+        <svg class="dz-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" />
+        </svg>
+        <p class="dz-title">Drag &amp; drop files here</p>
+        <p class="dz-hint">or <span class="link">browse</span> · JPG, PNG, WebP, PDF</p>
+      </div>
+    </section>
+
+    <div class="controls" id="controls">
+      <label class="quality">
+        <span>Compression strength</span>
+        <input id="quality" type="range" min="0.3" max="0.95" step="0.05" value="0.7" />
+        <output id="qualityOut">Balanced</output>
+      </label>
+      <button id="clearBtn" class="ghost-btn">Clear all</button>
+    </div>
+
+    <section id="results" class="results"></section>
+  </main>
+
+  <footer class="foot">Runs 100% locally · <span id="totalSaved">0 KB</span> saved this session</footer>
+
+  <!-- PDF compression engine -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
